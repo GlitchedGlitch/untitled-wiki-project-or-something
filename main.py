@@ -3,7 +3,7 @@ import flet as ft
 
 
 def main(page: ft.Page):
-    page.title = "Miraheze Page Creator"
+    page.title = "Wiki Page Creator"
     page.theme_mode = ft.ThemeMode.SYSTEM
     page.padding = 20
     page.scroll = ft.ScrollMode.AUTO
@@ -14,19 +14,19 @@ def main(page: ft.Page):
     )
 
     name_field = ft.TextField(
-        label="Character name",
+        label="Pixelball name",
         hint_text="Enter a name",
     )
 
     age_field = ft.TextField(
-        label="Age",
-        hint_text="Enter age",
+        label="Rarity",
+        hint_text="Enter rarity",
         keyboard_type=ft.KeyboardType.NUMBER,
     )
 
     gender_field = ft.TextField(
-        label="Gender",
-        hint_text="Enter gender",
+        label="Regime",
+        hint_text="Enter regime",
     )
 
     description_field = ft.TextField(
@@ -39,9 +39,9 @@ def main(page: ft.Page):
     def generate_preview(e):
         preview.value = (
             "{{Infobox\n"
-            f"| name = {name_field.value or ''}\n"
-            f"| age = {age_field.value or ''}\n"
-            f"| gender = {gender_field.value or ''}\n"
+            f"| pixelball = {name_field.value or ''}\n"
+            f"| rarity = {age_field.value or ''}\n"
+            f"| regime = {gender_field.value or ''}\n"
             "}}\n\n"
             "==Description==\n"
             f"{description_field.value or ''}"
@@ -65,7 +65,7 @@ def main(page: ft.Page):
                     weight=ft.FontWeight.BOLD,
                 ),
                 ft.Text(
-                    "First prototype – no wiki connection yet.",
+                    "First prototype – Sasha is a stinky",
                     color=ft.Colors.GREY,
                 ),
                 name_field,
