@@ -5,7 +5,7 @@ version = "0.1.0"
 description = "A simple Miraheze wiki page creator"
 requires-python = ">=3.12"
 dependencies = [
-    "flet>=0.80.0,<1.0.0",
+    "flet[cli]>=0.80.0,<1.0.0",
 ]
 
 [tool.flet]
