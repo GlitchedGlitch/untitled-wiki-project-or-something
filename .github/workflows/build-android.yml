@@ -1,0 +1,41 @@
+
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download repository source code
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Build Android APK
+      - name: Build Flet APK
+        id: build
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: apk
+          runner-python-version: "3.12"
+          bundled-python-version: "3.12"
+          build-number: ${{ github.run_number }}
+
+      # Upload generated build archive
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: miraheze-creator-android
+          path: ${{ steps.build.outputs.archive-path }}
+          archive: false
+          if-no-files-found: error
